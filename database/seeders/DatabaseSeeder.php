@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Menu;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -16,7 +17,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             SlideSeeder::class,
-            FeatureSeeder::class
+            FeatureSeeder::class,
+            MenuSeeder::class
         ]);
     }
 }
