@@ -78,7 +78,7 @@
 
                     <form action="{{ route('reservation.store') }}" method="POST" class="space-y-5">
                         @csrf
-                        <input type="hidden" name="product_id" value="{{ $menu['id'] }}">
+                        <input type="hidden" name="menu_id" value="{{ $menu['id'] }}">
 
                         <!-- Full Name -->
                         <div>

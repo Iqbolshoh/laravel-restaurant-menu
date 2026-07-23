@@ -43,7 +43,7 @@
                     </li>
 
                     <li>
-                        <a href="{{ route('reservation') }}" class="flex items-center gap-2 transition hover:text-yellow-500">
+                        <a href="{{ route('reservation.index') }}" class="flex items-center gap-2 transition hover:text-yellow-500">
                             <i data-lucide="calendar-check" class="w-5 h-5"></i>
                             Reservation
                         </a>

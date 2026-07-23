@@ -13,5 +13,6 @@ Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
 Route::get('/menu/{id}', [MenuController::class, 'show'])->name('menu.show');
 
 // Reservation
-Route::get('/reservation', [ReservationController::class, 'index'])->name('reservation');
+Route::get('/reservation', [ReservationController::class, 'index'])->name('reservation.index');
 Route::post('/reservation', [ReservationController::class, 'store'])->name('reservation.store');
+Route::delete('/reservation/{id}', [ReservationController::class, 'destroy'])->name('reservation.destroy');
