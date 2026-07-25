@@ -25,8 +25,10 @@
             <div class="overflow-hidden rounded-2xl bg-white shadow-lg transition hover:-translate-y-2 hover:shadow-2xl">
 
                 <img
-                    src="{{ $m['image'] }}"
-                    alt="Food"
+                    src="{{ Str::startsWith($m['image'], 'http')
+        ? $m['image']
+        : asset('storage/' . $m['image']) }}"
+                    alt="{{ $m['name'] }}"
                     class="h-64 w-full object-cover">
 
                 <div class="p-6">

@@ -12,7 +12,9 @@
             <div class="sticky top-8">
                 <div class="relative h-[500px] overflow-hidden rounded-2xl shadow-xl group">
                     <img
-                        src="{{ $menu['image'] }}"
+                        src="{{ Str::startsWith($menu['image'], 'http')
+        ? $menu['image']
+        : asset('storage/' . $menu['image']) }}"
                         alt="{{ $menu['name'] }}"
                         class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>

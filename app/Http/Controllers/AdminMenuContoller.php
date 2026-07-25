@@ -50,20 +50,61 @@ class AdminMenuContoller extends Controller
         return redirect()->route('admin.menu.index');
     }
 
+    public function edit(int $id)
+    {
+        $menu = Menu::findOrFail($id);
+        return view('admin.menu.edit', [
+            'menu' => $menu
+        ]);
+    }
+
+    public function update(Request $request, int $id)
+    {
+        $menu = Menu::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'price' => 'required|numeric|min:0',
+            'cooking_time' => 'required|integer|min:1',
+            'rating' => 'required|numeric|min:0|max:5',
+            'description' => 'required|string|max:2000',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ]);
+
+        $data = [
+            'name' => $request->name,
+            'category' => $request->category,
+            'price' => $request->price,
+            'cooking_time' => $request->cooking_time,
+            'rating' => $request->rating,
+            'description' => $request->description,
+        ];
+
+        if ($request->hasFile('image')) {
+            if ($menu->image && !str_starts_with($menu->image, 'http')) {
+                Storage::disk('public')->delete($menu->image);
+            }
+
+            $data['image'] = $request->file('image')
+                ->store('menus', 'public');
+        }
+
+        $menu->update($data);
+
+        return redirect()->route('admin.menu.index');
+    }
+
     public function destroy(int $id)
     {
         $menu = Menu::findOrFail($id);
 
-        // Storage'dagi rasmni o'chirish
         if ($menu->image && !str_starts_with($menu->image, 'http')) {
             Storage::disk('public')->delete($menu->image);
         }
 
-        // Database'dan o'chirish
         $menu->delete();
 
-        return redirect()
-            ->route('admin.menu.index')
-            ->with('success', 'Menu muvaffaqiyatli o‘chirildi!');
+        return redirect()->route('admin.menu.index');
     }
 }
