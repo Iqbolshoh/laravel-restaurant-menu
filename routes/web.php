@@ -23,6 +23,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/', fn() => view('admin.home'))->name('home');
 
-    Route::get('/menu/', [AdminMenuContoller::class, 'index'])->name('menu.index');
-    Route::get('/menu/create', [AdminMenuContoller::class, 'store'])->name('menu.store');
+    Route::get('/menu', [AdminMenuContoller::class, 'index'])->name('menu.index');
+    Route::get('/menu/create', fn() => view('admin.menu.create'))->name('menu.create');
+    Route::post('/menu', [AdminMenuContoller::class, 'store'])->name('menu.store');
+
+    Route::get('/menu/{id}/edit', [AdminMenuContoller::class, 'edit'])->name('menu.edit');
+    Route::put('/menu/{id}', [AdminMenuContoller::class, 'update'])->name('menu.update');
+    Route::delete('/menu/{id}', [AdminMenuContoller::class, 'destroy'])->name('menu.destroy');
 });
