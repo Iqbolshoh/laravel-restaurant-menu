@@ -6,7 +6,7 @@ use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-class AdminMenuContoller extends Controller
+class AdminMenuController extends Controller
 {
     public function index()
     {
