@@ -17,17 +17,17 @@ class ReservationController extends Controller
 
     public function store(Request $request)
     {
-        $menu_id = $request->input('menu_id');
-        $full_name = $request->input('full_name');
-        $phone = $request->input('phone');
-        $quantity = $request->input('quantity');
-
-        Reservation::create([
-            'menu_id' => $menu_id,
-            'full_name' => $full_name,
-            'phone' => $phone,
-            'quantity' => $quantity
+        $data = $request->validate([
+            'menu_id' => 'required|integer|exists:menus,id',
+            'full_name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:30',
+            'quantity' => 'required|integer|min:1|max:20',
         ]);
+
+        // The phone field is optional in the form, but the column is NOT NULL.
+        $data['phone'] = $data['phone'] ?? '';
+
+        Reservation::create($data);
 
         return redirect()->route('reservation.index');
     }

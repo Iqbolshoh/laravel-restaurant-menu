@@ -9,7 +9,7 @@
 
     @foreach ($slides as $index => $slide)
     <div
-        class="hero-slide absolute inset-0 transition-opacity duration-700 {{ $index == 0 ? 'opacity-100' : 'opacity-0' }}">
+        class="hero-slide absolute inset-0 transition-opacity duration-700 {{ $index == 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' }}">
 
         <img
             src="{{ $slide['image'] }}"
@@ -53,6 +53,8 @@
         @foreach ($slides as $index => $slide)
         <button
             class="hero-dot h-3 w-3 rounded-full bg-white/60 transition"
+            type="button"
+            aria-label="Go to slide {{ $index + 1 }}"
             data-index="{{ $index }}">
         </button>
         @endforeach

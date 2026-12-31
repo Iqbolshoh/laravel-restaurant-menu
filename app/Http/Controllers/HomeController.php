@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\feature;
-use App\Models\Feature as ModelsFeature;
+use App\Models\Feature;
 use App\Models\Slide;
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {

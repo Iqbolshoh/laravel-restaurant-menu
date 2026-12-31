@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 
 class MenuController extends Controller
 {
@@ -18,7 +16,7 @@ class MenuController extends Controller
 
     public function show(int $id)
     {
-        $menu = Menu::find($id);
+        $menu = Menu::findOrFail($id);
         return view('menu.show', [
             'menu' => $menu,
         ]);

@@ -16,36 +16,36 @@
 
     <!-- Header -->
     <header class="sticky top-0 z-50 bg-black shadow-lg">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
 
             <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 text-2xl font-bold text-yellow-500">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-3 text-xl font-bold text-yellow-500 sm:text-2xl">
                 <i data-lucide="utensils-crossed" class="w-8 h-8"></i>
-                Restaurant Menu
+                <span class="hidden sm:inline">Restaurant Menu</span>
             </a>
 
             <!-- Navigation -->
             <nav>
-                <ul class="flex items-center gap-8 text-white">
+                <ul class="flex items-center gap-5 text-white sm:gap-8">
 
                     <li>
                         <a href="{{ route('home') }}" class="flex items-center gap-2 transition hover:text-yellow-500">
                             <i data-lucide="house" class="w-5 h-5"></i>
-                            Home
+                            <span class="hidden sm:inline">Home</span>
                         </a>
                     </li>
 
                     <li>
                         <a href="{{ route('menu.index') }}" class="flex items-center gap-2 transition hover:text-yellow-500">
                             <i data-lucide="chef-hat" class="w-5 h-5"></i>
-                            Menu
+                            <span class="hidden sm:inline">Menu</span>
                         </a>
                     </li>
 
                     <li>
                         <a href="{{ route('reservation.index') }}" class="flex items-center gap-2 transition hover:text-yellow-500">
                             <i data-lucide="calendar-check" class="w-5 h-5"></i>
-                            Reservation
+                            <span class="hidden sm:inline">Reservation</span>
                         </a>
                     </li>
 

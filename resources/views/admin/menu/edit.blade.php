@@ -63,6 +63,7 @@
                             <option value="">Select Category</option>
                             @php
                             $categories = ['Appetizer', 'Main Course', 'Dessert', 'Beverage', 'Salad', 'Soup'];
+                            if ($menu->category && !in_array($menu->category, $categories)) $categories[] = $menu->category;
                             @endphp
                             @foreach($categories as $category)
                             <option value="{{ $category }}" {{ old('category', $menu->category) == $category ? 'selected' : '' }}>
@@ -121,6 +122,9 @@
                             id="rating"
                             class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all @error('rating') border-red-300 @enderror">
                             <option value="">Select Rating</option>
+                            @if (fmod((float) $menu->rating, 1) != 0)
+                            <option value="{{ $menu->rating }}" {{ old('rating', $menu->rating) == $menu->rating ? 'selected' : '' }}>{{ $menu->rating }} Stars</option>
+                            @endif
                             @for ($i = 1; $i <= 5; $i++)
                                 <option value="{{ $i }}" {{ old('rating', $menu->rating) == $i ? 'selected' : '' }}>
                                 {{ $i }} Star{{ $i > 1 ? 's' : '' }}

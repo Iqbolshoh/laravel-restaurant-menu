@@ -66,7 +66,7 @@
 <body class="bg-slate-50 antialiased">
     <div class="flex min-h-screen">
         {{-- Sidebar --}}
-        <aside class="w-72 bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 text-white flex flex-col shadow-2xl">
+        <aside class="w-72 shrink-0 bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 text-white flex flex-col shadow-2xl">
             <div class="border-b border-gray-700/50 px-8 py-8">
                 <div class="flex items-center gap-3 mb-1">
                     <div class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/20">
@@ -106,7 +106,7 @@
         </aside>
 
         {{-- Main --}}
-        <main class="flex-1 flex flex-col">
+        <main class="flex-1 min-w-0 flex flex-col">
             {{-- Header --}}
             <header class="bg-white border-b border-gray-200 px-8 py-5 flex items-center justify-between shadow-sm">
                 <div>

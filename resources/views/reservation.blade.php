@@ -29,7 +29,9 @@
                     <div class="flex items-center gap-6">
                         <div class="h-20 w-20 rounded-xl overflow-hidden">
                             <img
-                                src="{{ $reservation['menu']['image'] }}"
+                                src="{{ Str::startsWith($reservation['menu']['image'], 'http')
+        ? $reservation['menu']['image']
+        : asset('storage/' . $reservation['menu']['image']) }}"
                                 alt="Food"
                                 class="h-full w-full object-cover">
                         </div>
