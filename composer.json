@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "iqbolshoh/laravel-restaurant-menu",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Restaurant website with a menu, dish reservations and an admin panel, built with Laravel 13 and Tailwind CSS 4.",
+    "keywords": ["laravel", "restaurant", "menu", "reservation", "tailwindcss"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
