@@ -4,75 +4,113 @@
 ![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Lucide](https://img.shields.io/badge/icons-Lucide-F56565?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**Laravel Restaurant Menu** is a small restaurant website built with Laravel and Blade. Guests browse the menu, open a dish to see its details and reserve it in a few seconds. Restaurant staff manage the menu from a clean admin panel: add dishes with a photo, edit them and remove them.
+**Laravel Restaurant Menu** is a small restaurant website built with **Laravel 13**, **Blade** and **Tailwind CSS 4**. Guests open the home page with a hero slider, browse the menu, open a dish and **reserve it** in a few seconds. Staff manage the menu in a clean **admin panel**: add a dish with a photo, edit it, delete it and see quick statistics. Demo data is seeded, so the site looks complete right after install.
 
-![Restaurant Menu home page](./screenshots/home.webp)
+![Home page](./screenshots/home.webp)
 
 ## 📑 Table of Contents
 
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [How to Use](#-how-to-use)
-- [Getting Started](#️-getting-started)
+- [Getting Started](#-getting-started)
 - [Routes](#-routes)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
+- [Structure](#-structure)
+- [Tech Stack](#-tech-stack)
 - [Contributing](#-contributing)
 - [License](#-license)
 - [Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
-- 🖼️ **Hero slider** — full-width slides that change every 5 seconds; the dots jump to any slide.
-- ⭐ **"Why Choose Us" block** — feature cards with Lucide icons, stored in the database.
-- 📋 **Menu page** — every dish as a card with a photo, price and short description.
-- 🍕 **Dish page** — large photo, category, cooking time, price and a reservation form.
-- 📝 **Reservations** — name, optional phone and quantity (1–20); the input is validated on the server.
-- 🧾 **My Orders** — all reservations with the dish, quantity, total price and a delete button.
-- 🛠️ **Admin panel** — menu table with statistics (total items, categories, average rating, average price).
-- ➕ **Create / edit / delete dishes** — image upload (JPG, PNG, WebP up to 2 MB) with live preview; old images are removed from storage when replaced or deleted.
-- 🌱 **Seeders** — demo slides, features and six dishes, so the site looks complete right after install.
-- 📱 **Responsive** — Tailwind CSS layout that works on phones, tablets and desktops.
+### 🍕 For guests
 
-## 👀 Screenshots
+- 🖼️ **Hero slider:** full-width slides change every 5 seconds, and the dots jump to any slide.
+- ⭐ **"Why Choose Us" block:** feature cards with Lucide icons, stored in the database.
+- 📋 **Menu page:** every dish as a card with a photo, category, price, rating and short description.
+- 🍝 **Dish page:** a large photo, category, cooking time, price and a reservation form.
+- 📝 **Reservations:** name, optional phone and quantity (1–20), checked on the server.
+- 🧾 **My Orders:** reservations with the dish, quantity, total price, date and a delete button.
 
-| Home page | Menu |
+### 🛠️ For staff
+
+- 📊 **Menu table with statistics:** total items, categories, average rating and average price.
+- ➕ **Add a dish:** name, category, price, cooking time, rating, description and a photo (JPG, PNG or WebP up to 2 MB) with a live preview.
+- ✏️ **Edit and 🗑️ delete:** an old photo is removed from storage when it is replaced or the dish is deleted.
+- 🚦 **Validation messages** under every field, and the form keeps what you typed.
+
+### ⚙️ Under the hood
+
+- 🌱 **Seeders:** three slides, six features and six dishes.
+- 📱 **Responsive:** Tailwind CSS layout for phones, tablets and desktops.
+- ⚡ **Vite 8** build with Tailwind CSS 4 and tree-shaken Lucide icons.
+
+## 📸 Screenshots
+
+### 🏠 Home and menu
+
+| Home page (full) | Menu |
 | :---: | :---: |
-| ![Home](./screenshots/home-full.webp) | ![Menu](./screenshots/menu.webp) |
-| **Dish details and reservation** | **My Orders** |
-| ![Dish details](./screenshots/menu-item.webp) | ![My Orders](./screenshots/reservations.webp) |
-| **Admin — menu management** | **Admin — add a dish** |
-| ![Admin menu](./screenshots/admin-menu.webp) | ![Admin create](./screenshots/admin-create.webp) |
-| **Admin — edit a dish** | **Mobile** |
-| ![Admin edit](./screenshots/admin-edit.webp) | <img src="./screenshots/mobile-home.webp" alt="Mobile home" width="200"> <img src="./screenshots/mobile-menu.webp" alt="Mobile menu" width="200"> <img src="./screenshots/mobile-menu-item.webp" alt="Mobile dish page" width="200"> |
+| ![Home page](./screenshots/home-full.webp) | ![Menu](./screenshots/menu.webp) |
+
+### 🍝 Dish and reservation
+
+| Dish page | Reservation form filled in |
+| :---: | :---: |
+| ![Dish page](./screenshots/dish.webp) | ![Reservation form](./screenshots/reservation-form.webp) |
+
+| My Orders after two reservations |
+| :---: |
+| ![My Orders](./screenshots/reservation-success.webp) |
+
+### 🛠️ Admin panel
+
+| Admin home | Menu management |
+| :---: | :---: |
+| ![Admin home](./screenshots/admin-home.webp) | ![Menu management](./screenshots/admin-menu.webp) |
+
+| Add a dish | Validation messages |
+| :---: | :---: |
+| ![Add a dish](./screenshots/admin-create.webp) | ![Validation messages](./screenshots/admin-create-errors.webp) |
+
+| Edit a dish |
+| :---: |
+| ![Edit a dish](./screenshots/admin-edit.webp) |
+
+### 📱 Mobile (390 px)
+
+| Home | Menu | Dish | My Orders | Admin |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="./screenshots/mobile-home.webp" alt="Mobile home" width="170"> | <img src="./screenshots/mobile-menu.webp" alt="Mobile menu" width="170"> | <img src="./screenshots/mobile-dish.webp" alt="Mobile dish page" width="170"> | <img src="./screenshots/mobile-reservations.webp" alt="Mobile My Orders" width="170"> | <img src="./screenshots/mobile-admin-menu.webp" alt="Mobile admin menu" width="170"> |
 
 ## 🧭 How to Use
 
-### For guests
+### 🙋 Guests
 
 1. Open the **home page** and click **Explore Menu** (or **Menu** in the header).
 2. Pick a dish and click **View Details**.
-3. Fill in the **Make a Reservation** form: your name, phone (optional) and quantity.
-4. Click **Confirm Reservation** — you are taken to **My Orders**, where the reservation and its total price appear. Use **Delete** to cancel it.
+3. Fill in **Make a Reservation**: your name, phone (optional) and quantity.
+4. Click **Confirm Reservation**. You land on **My Orders**, where the reservation and its total price appear. **Delete** cancels it.
 
-### For staff
+### 👩‍🍳 Staff
 
 1. Open **`/admin`** and go to **Menu**.
-2. Click **Add New Item**, fill in the name, category, price, cooking time (for example `20-25 min`), rating, description and upload a photo.
+2. Click **Add New Item**, fill in the fields (cooking time like `20-25 min`) and upload a photo.
 3. Use the ✏️ and 🗑️ buttons in the table to edit or delete a dish.
 
-> ⚠️ The admin panel has **no login** yet. Protect `/admin` (for example with Laravel Breeze and the `auth` middleware) before you put the site online.
+> ⚠️ The admin panel has **no login** yet. Protect `/admin` with the `auth` middleware before you put the site online.
 
-## 🛠️ Getting Started
+## 🚀 Getting Started
 
-### Requirements
+### ✅ Requirements
 
-- PHP **8.3+** with the usual Laravel extensions
-- Composer
-- Node.js **20+** and npm
-- MySQL / MariaDB or SQLite
+- 🐘 PHP **8.3+** with the usual Laravel extensions (`pdo_sqlite` or `pdo_mysql`)
+- 📦 Composer
+- 🟩 Node.js **20+** and npm
+- 🗄️ SQLite, MySQL or MariaDB
 
 ### 1️⃣ Clone the repository
 
@@ -89,11 +127,11 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-The example config uses MySQL with the database `laravel_restaurant_db`. Create it, or switch to SQLite in `.env`:
+`.env.example` points at the MySQL database `laravel_restaurant_db`. Create it, or switch to SQLite:
 
 ```dotenv
 DB_CONNECTION=sqlite
-# and remove the other DB_* lines
+# and comment out the other DB_* lines
 ```
 
 ```bash
@@ -110,17 +148,17 @@ php artisan storage:link   # needed for uploaded dish photos
 ### 4️⃣ Build the front end and run
 
 ```bash
-npm install
+npm ci
 npm run build
 php artisan serve
 ```
 
 Open <http://127.0.0.1:8000> for the site and <http://127.0.0.1:8000/admin> for the admin panel.
 
-For development with hot reload, run everything at once:
+🔥 For development with hot reload, start the server, queue, logs and Vite at once:
 
 ```bash
-composer run dev   # server + queue + logs + Vite
+composer run dev
 ```
 
 ## 🔗 Routes
@@ -129,7 +167,7 @@ composer run dev   # server + queue + logs + Vite
 | --- | --- | --- |
 | GET | `/` | Home page (slider + features) |
 | GET | `/menu` | All dishes |
-| GET | `/menu/{id}` | Dish details and reservation form |
+| GET | `/menu/{id}` | Dish page and reservation form |
 | GET | `/reservation` | My Orders |
 | POST | `/reservation` | Create a reservation |
 | DELETE | `/reservation/{id}` | Delete a reservation |
@@ -141,7 +179,7 @@ composer run dev   # server + queue + logs + Vite
 | PUT | `/admin/menu/{id}` | Update a dish |
 | DELETE | `/admin/menu/{id}` | Delete a dish |
 
-## 📂 Project Structure
+## 🗂 Structure
 
 ```
 laravel-restaurant-menu/
@@ -150,7 +188,7 @@ laravel-restaurant-menu/
 │   │   ├── HomeController.php          # Slides + features for the home page
 │   │   ├── MenuController.php          # Public menu list and dish page
 │   │   ├── ReservationController.php   # Create, list and delete reservations
-│   │   └── AdminMenuContoller.php      # Admin CRUD for dishes + image upload
+│   │   └── AdminMenuContoller.php      # Admin CRUD for dishes + photo upload
 │   └── Models/                         # Menu, Reservation, Slide, Feature, User
 ├── database/
 │   ├── migrations/                     # menus, reservations, slides, features…
@@ -163,39 +201,40 @@ laravel-restaurant-menu/
 │       ├── home.blade.php
 │       ├── menu/                       # index, show
 │       ├── reservation.blade.php       # My Orders
-│       └── admin/                      # dashboard layout, home, menu CRUD
+│       └── admin/                      # Admin layout, home, menu CRUD
 ├── routes/web.php                      # All routes
-└── screenshots/                        # Images used in this README
+├── tests/                              # PHPUnit tests
+├── screenshots/                        # Pictures used in this README
+├── LICENSE
+└── README.md
 ```
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Blade](https://img.shields.io/badge/Blade-F05340?style=for-the-badge&logo=laravel&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Lucide](https://img.shields.io/badge/Lucide_Icons-F56565?style=for-the-badge&logo=lucide&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+- 🔴 **Laravel 13** (PHP 8.3+): routing, Eloquent, validation, file storage.
+- 🧩 **Blade** templates with a public layout and an admin layout.
+- 🎨 **Tailwind CSS 4** through the `@tailwindcss/vite` plugin.
+- ⚡ **Vite 8** with `laravel-vite-plugin`.
+- ✨ **[Lucide](https://lucide.dev) icons**, imported from npm.
+- 🗄️ **SQLite or MySQL** through Eloquent.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Some ideas:
+Contributions are welcome! 💡 A few ideas:
 
-- admin login (Laravel Breeze) to protect `/admin`;
-- manage reservations, slides and features from the admin panel;
-- link reservations to user accounts so each guest sees only their own orders;
-- make the admin search box filter the menu table;
-- menu filters by category and a search on the public menu page.
+- 🔐 an admin login to protect `/admin`;
+- 📅 manage reservations, slides and features from the admin panel;
+- 🔍 a category filter and a search on the public menu page;
+- 🌍 an Uzbek and Russian interface.
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/my-idea`.
-3. Commit your changes: `git commit -m "Add my idea"`.
-4. Push the branch and open a pull request.
+3. Run `php artisan test`.
+4. Commit, push and open a pull request.
 
-## 📜 License
+## 📄 License
 
-This project is open-source and available under the [MIT License](./LICENSE).
+[MIT](LICENSE) © 2026 Iqbolshoh Ilhomjonov. Dish and interior photos come from [Unsplash](https://unsplash.com) and [Pixabay](https://pixabay.com). Icons: [Lucide](https://lucide.dev) (ISC).
 
 ## 📬 Connect with Me
 
