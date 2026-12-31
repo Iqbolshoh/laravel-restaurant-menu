@@ -13,7 +13,7 @@
                 My Orders
             </h1>
             <p class="mt-4 max-w-2xl mx-auto text-gray-600">
-                A list of all your orders. Track your order status.
+                The reservations you made from this browser.
             </p>
         </div>
 
@@ -46,7 +46,7 @@
 
 
                     <div class="text-right">
-                        <p class="text-2xl font-bold text-yellow-500">${{ $reservation['menu']['price'] * $reservation['quantity'] }}</p>
+                        <p class="text-2xl font-bold text-yellow-500">${{ number_format($reservation['menu']['price'] * $reservation['quantity'], 2) }}</p>
                         <p class="text-sm text-gray-500 mt-1">{{ $reservation['created_at'] }}</p>
                         <form action="{{ route('reservation.destroy', $reservation->id) }}" method="POST">
                             @csrf

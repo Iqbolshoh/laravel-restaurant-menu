@@ -97,7 +97,7 @@
             </div>
 
             <!-- Contact -->
-            <div>
+            <div id="contact">
 
                 <h2 class="mb-5 flex items-center gap-2 text-xl font-semibold text-white">
                     <i data-lucide="contact" class="w-6 h-6 text-yellow-500"></i>

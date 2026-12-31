@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminMenuController;
+use App\Http\Controllers\AdminReservationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\ReservationController;
@@ -21,13 +23,27 @@ Route::delete('/reservation/{id}', [ReservationController::class, 'destroy'])->n
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    Route::get('/', fn() => view('admin.home'))->name('home');
+    // Login
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AdminAuthController::class, 'create'])->name('login');
+        Route::post('/login', [AdminAuthController::class, 'store'])->name('login.store');
+    });
 
-    Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
-    Route::get('/menu/create', fn() => view('admin.menu.create'))->name('menu.create');
-    Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.store');
+    // Everything else needs a signed-in staff member.
+    Route::middleware('auth')->group(function () {
+        Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
 
-    Route::get('/menu/{id}/edit', [AdminMenuController::class, 'edit'])->name('menu.edit');
-    Route::put('/menu/{id}', [AdminMenuController::class, 'update'])->name('menu.update');
-    Route::delete('/menu/{id}', [AdminMenuController::class, 'destroy'])->name('menu.destroy');
+        Route::get('/', fn() => view('admin.home'))->name('home');
+
+        Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
+        Route::get('/menu/create', fn() => view('admin.menu.create'))->name('menu.create');
+        Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.store');
+
+        Route::get('/menu/{id}/edit', [AdminMenuController::class, 'edit'])->name('menu.edit');
+        Route::put('/menu/{id}', [AdminMenuController::class, 'update'])->name('menu.update');
+        Route::delete('/menu/{id}', [AdminMenuController::class, 'destroy'])->name('menu.destroy');
+
+        Route::get('/reservations', [AdminReservationController::class, 'index'])->name('reservations.index');
+        Route::delete('/reservations/{reservation}', [AdminReservationController::class, 'destroy'])->name('reservations.destroy');
+    });
 });

@@ -82,6 +82,12 @@
                         @csrf
                         <input type="hidden" name="menu_id" value="{{ $menu['id'] }}">
 
+                        @if ($errors->any())
+                        <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                            Please check the highlighted fields and try again.
+                        </div>
+                        @endif
+
                         <!-- Full Name -->
                         <div>
                             <label for="full_name" class="mb-2 block text-sm font-semibold text-gray-700">
@@ -102,6 +108,9 @@
                                     required
                                     class="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-3 outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200">
                             </div>
+                            @error('full_name')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <!-- Phone Number (Optional) -->
@@ -116,13 +125,16 @@
                                     </svg>
                                 </span>
                                 <input
-                                    type="number"
+                                    type="tel"
                                     name="phone"
                                     id="phone"
                                     value="{{ old('phone') }}"
-                                    placeholder="998901234567"
+                                    placeholder="+998 90 123 45 67"
                                     class="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-3 outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
                             </div>
+                            @error('phone')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <!-- Quantity -->
@@ -147,6 +159,9 @@
                                     required
                                     class="w-full rounded-lg border border-gray-300 pl-10 pr-4 py-3 outline-none transition focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
                             </div>
+                            @error('quantity')
+                            <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <!-- Submit Button -->
@@ -160,7 +175,7 @@
                         </button>
 
                         <p class="text-center text-sm text-gray-500">
-                            You'll receive a confirmation email shortly after reservation
+                            Your reservation appears in My Orders right away
                         </p>
                     </form>
                 </div>
