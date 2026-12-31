@@ -7,7 +7,7 @@
 ![Lucide](https://img.shields.io/badge/icons-Lucide-F56565?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**Laravel Restaurant Menu** is a small restaurant website built with **Laravel 13**, **Blade** and **Tailwind CSS 4**. Guests open the home page with a hero slider, browse the menu, open a dish and **reserve it** in a few seconds. Staff manage the menu in a clean **admin panel**: add a dish with a photo, edit it, delete it and see quick statistics. Demo data is seeded, so the site looks complete right after install.
+**Laravel Restaurant Menu** is a small restaurant website built with **Laravel 13**, **Blade** and **Tailwind CSS 4**. Guests open the home page with a hero slider, browse the menu, open a dish and **reserve it** in a few seconds. Staff sign in to a clean **admin panel** to add, edit and delete dishes with photos, see quick statistics and manage every reservation. Demo data is seeded, so the site looks complete right after install.
 
 ![Home page](./screenshots/home.webp)
 
@@ -16,6 +16,7 @@
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [How to Use](#-how-to-use)
+- [Demo Account](#-demo-account)
 - [Getting Started](#-getting-started)
 - [Routes](#-routes)
 - [Structure](#-structure)
@@ -33,18 +34,22 @@
 - 📋 **Menu page:** every dish as a card with a photo, category, price, rating and short description.
 - 🍝 **Dish page:** a large photo, category, cooking time, price and a reservation form.
 - 📝 **Reservations:** name, optional phone and quantity (1–20), checked on the server.
-- 🧾 **My Orders:** reservations with the dish, quantity, total price, date and a delete button.
+- 🚦 **Clear error messages** under the form fields, and the form keeps what you typed.
+- 🧾 **My Orders:** the reservations made from this browser, with the dish, quantity, total price, date and a delete button. Guests never see each other's orders.
 
 ### 🛠️ For staff
 
+- 🔐 **Admin login** with "remember me" and a pause after five wrong passwords; every admin page needs it.
 - 📊 **Menu table with statistics:** total items, categories, average rating and average price.
 - ➕ **Add a dish:** name, category, price, cooking time, rating, description and a photo (JPG, PNG or WebP up to 2 MB) with a live preview.
 - ✏️ **Edit and 🗑️ delete:** an old photo is removed from storage when it is replaced or the dish is deleted.
 - 🚦 **Validation messages** under every field, and the form keeps what you typed.
+- 📅 **Reservations page:** every guest's name, phone, dish, quantity, total and date, with totals on top and a delete button.
 
 ### ⚙️ Under the hood
 
-- 🌱 **Seeders:** three slides, six features and six dishes.
+- 🌱 **Seeders:** an admin account, three slides, six features and six dishes.
+- 🧪 **Feature tests** for the public pages, reservations, login and the admin CRUD.
 - 📱 **Responsive:** Tailwind CSS layout for phones, tablets and desktops.
 - ⚡ **Vite 8** build with Tailwind CSS 4 and tree-shaken Lucide icons.
 
@@ -62,11 +67,15 @@
 | :---: | :---: |
 | ![Dish page](./screenshots/dish.webp) | ![Reservation form](./screenshots/reservation-form.webp) |
 
-| My Orders after two reservations |
-| :---: |
-| ![My Orders](./screenshots/reservation-success.webp) |
+| Error messages | My Orders |
+| :---: | :---: |
+| ![Error messages](./screenshots/reservation-errors.webp) | ![My Orders](./screenshots/reservation-success.webp) |
 
 ### 🛠️ Admin panel
+
+| Admin login | Wrong password |
+| :---: | :---: |
+| ![Admin login](./screenshots/admin-login.webp) | ![Wrong password](./screenshots/admin-login-error.webp) |
 
 | Admin home | Menu management |
 | :---: | :---: |
@@ -76,9 +85,9 @@
 | :---: | :---: |
 | ![Add a dish](./screenshots/admin-create.webp) | ![Validation messages](./screenshots/admin-create-errors.webp) |
 
-| Edit a dish |
-| :---: |
-| ![Edit a dish](./screenshots/admin-edit.webp) |
+| Edit a dish | Reservations |
+| :---: | :---: |
+| ![Edit a dish](./screenshots/admin-edit.webp) | ![Reservations](./screenshots/admin-reservations.webp) |
 
 ### 📱 Mobile (390 px)
 
@@ -97,11 +106,20 @@
 
 ### 👩‍🍳 Staff
 
-1. Open **`/admin`** and go to **Menu**.
+1. Open **`/admin`** and sign in (see the demo account below), then go to **Menu**.
 2. Click **Add New Item**, fill in the fields (cooking time like `20-25 min`) and upload a photo.
 3. Use the ✏️ and 🗑️ buttons in the table to edit or delete a dish.
+4. Open **Reservations** to see every guest's order. The ↪ button in the header logs you out.
 
-> ⚠️ The admin panel has **no login** yet. Protect `/admin` with the `auth` middleware before you put the site online.
+## 🔑 Demo Account
+
+`php artisan migrate --seed` creates one staff account:
+
+| Email | Password |
+| --- | --- |
+| `admin@example.com` | `password` |
+
+> ⚠️ Change this password (or the seeder) before you put the site online.
 
 ## 🚀 Getting Started
 
@@ -155,6 +173,8 @@ php artisan serve
 
 Open <http://127.0.0.1:8000> for the site and <http://127.0.0.1:8000/admin> for the admin panel.
 
+🧪 Run the tests with `php artisan test`.
+
 🔥 For development with hot reload, start the server, queue, logs and Vite at once:
 
 ```bash
@@ -171,6 +191,9 @@ composer run dev
 | GET | `/reservation` | My Orders |
 | POST | `/reservation` | Create a reservation |
 | DELETE | `/reservation/{id}` | Delete a reservation |
+| GET | `/admin/login` | Admin login form |
+| POST | `/admin/login` | Sign in |
+| POST | `/admin/logout` | Sign out |
 | GET | `/admin` | Admin home |
 | GET | `/admin/menu` | Menu management table |
 | GET | `/admin/menu/create` | Add-dish form |
@@ -178,6 +201,10 @@ composer run dev
 | GET | `/admin/menu/{id}/edit` | Edit-dish form |
 | PUT | `/admin/menu/{id}` | Update a dish |
 | DELETE | `/admin/menu/{id}` | Delete a dish |
+| GET | `/admin/reservations` | All reservations |
+| DELETE | `/admin/reservations/{id}` | Delete a reservation |
+
+Every `/admin` route except the login page needs a signed-in staff member.
 
 ## 🗂 Structure
 
@@ -187,12 +214,14 @@ laravel-restaurant-menu/
 │   ├── Http/Controllers/
 │   │   ├── HomeController.php          # Slides + features for the home page
 │   │   ├── MenuController.php          # Public menu list and dish page
-│   │   ├── ReservationController.php   # Create, list and delete reservations
+│   │   ├── ReservationController.php   # A guest's own reservations (kept in the session)
+│   │   ├── AdminAuthController.php     # Admin login and logout
+│   │   ├── AdminReservationController.php # All reservations for staff
 │   │   └── AdminMenuController.php      # Admin CRUD for dishes + photo upload
 │   └── Models/                         # Menu, Reservation, Slide, Feature, User
 ├── database/
 │   ├── migrations/                     # menus, reservations, slides, features…
-│   └── seeders/                        # Demo slides, features and dishes
+│   └── seeders/                        # Admin account, demo slides, features and dishes
 ├── resources/
 │   ├── css/app.css                     # Tailwind CSS 4
 │   ├── js/app.js                       # Lucide icons + hero slider
@@ -201,9 +230,9 @@ laravel-restaurant-menu/
 │       ├── home.blade.php
 │       ├── menu/                       # index, show
 │       ├── reservation.blade.php       # My Orders
-│       └── admin/                      # Admin layout, home, menu CRUD
+│       └── admin/                      # Admin layout, login, home, menu CRUD, reservations
 ├── routes/web.php                      # All routes
-├── tests/                              # PHPUnit tests
+├── tests/Feature/                      # Public pages, reservations and admin tests
 ├── screenshots/                        # Pictures used in this README
 ├── LICENSE
 └── README.md
@@ -222,8 +251,8 @@ laravel-restaurant-menu/
 
 Contributions are welcome! 💡 A few ideas:
 
-- 🔐 an admin login to protect `/admin`;
-- 📅 manage reservations, slides and features from the admin panel;
+- 🖼️ manage slides and features from the admin panel;
+- 🔎 make the admin search box filter the menu table;
 - 🔍 a category filter and a search on the public menu page;
 - 🌍 an Uzbek and Russian interface.
 

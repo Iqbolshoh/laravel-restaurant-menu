@@ -33,7 +33,7 @@ class SlideSeeder extends Seeder
                 'title' => 'Professional Chefs',
                 'description' => 'Prepared with love by experienced chefs.',
                 'button' => 'Contact Us',
-                'url' => '/contact',
+                'url' => '#contact',
             ],
         ];
 

@@ -102,6 +102,13 @@
                     </svg>
                     <span class="font-medium">Menu</span>
                 </a>
+
+                <a href="{{ route('admin.reservations.index') }}"
+                    class="nav-link flex items-center gap-3 rounded-xl px-4 py-3.5 transition-all duration-200 group
+        {{ request()->routeIs('admin.reservations.*') ? 'active bg-white/10 text-white' : 'text-gray-300 hover:bg-white/5 hover:text-white' }}">
+                    <i data-lucide="calendar-check" class="w-5 h-5 transition-colors {{ request()->routeIs('admin.reservations.*') ? 'text-orange-400' : 'text-gray-400 group-hover:text-orange-400' }}"></i>
+                    <span class="font-medium">Reservations</span>
+                </a>
             </nav>
         </aside>
 
@@ -131,12 +138,18 @@
                     <div class="h-8 w-px bg-gray-200"></div>
                     <div class="flex items-center gap-3">
                         <div class="text-right">
-                            <p class="font-semibold text-gray-800 text-sm">Admin User</p>
-                            <p class="text-xs text-gray-500">Administrator</p>
+                            <p class="font-semibold text-gray-800 text-sm">{{ auth()->user()->name }}</p>
+                            <p class="text-xs text-gray-500">{{ auth()->user()->email }}</p>
                         </div>
                         <div class="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center font-bold text-white shadow-lg shadow-orange-500/20">
-                            A
+                            {{ Str::upper(mb_substr(auth()->user()->name, 0, 1)) }}
                         </div>
+                        <form action="{{ route('admin.logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Log out">
+                                <i data-lucide="log-out" class="w-5 h-5"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
             </header>
