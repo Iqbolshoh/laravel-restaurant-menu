@@ -165,7 +165,7 @@
                                 {{-- Delete --}}
                                 <form action="{{ route('admin.menu.destroy', $m->id) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Haqiqatan ham o‘chirmoqchimisiz?')">
+                                    onsubmit="return confirm('Haqiqatan ham öçirmoqçimisiz?')">
 
                                     @csrf
                                     @method('DELETE')
