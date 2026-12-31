@@ -188,7 +188,7 @@ laravel-restaurant-menu/
 │   │   ├── HomeController.php          # Slides + features for the home page
 │   │   ├── MenuController.php          # Public menu list and dish page
 │   │   ├── ReservationController.php   # Create, list and delete reservations
-│   │   └── AdminMenuContoller.php      # Admin CRUD for dishes + photo upload
+│   │   └── AdminMenuController.php      # Admin CRUD for dishes + photo upload
 │   └── Models/                         # Menu, Reservation, Slide, Feature, User
 ├── database/
 │   ├── migrations/                     # menus, reservations, slides, features…
